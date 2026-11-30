@@ -66,6 +66,7 @@ public class ModEnUsProvider extends LanguageProvider {
         add("fluid.pasterdelight.shroomclaw_energy","Shroomclaw Energy (fluid)");
         add("tooltip.pasterdelight.shroomclaw_energy","§7§o--Unleash the Shadow Monster");
         add(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get(),"Light Ball Fluorescent Sauce");
+        add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get(),"Steamed Rice With Fresh Mushrooms");
         add(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get(),"Dyedream Fruit Pie Slice");
         add(ModItems.DYEDREAM_FRUIT_PIE.get(),"Dyedream Fruit Pie");
         add(ModItems.FIG_PIE_SLICE.get(),"Fig Pie Slice");
@@ -105,6 +106,10 @@ public class ModEnUsProvider extends LanguageProvider {
         add(ModBlocks.SLUMBER_PALM_CABINET.get(), "Slumber Palm Cabinet");
         add(ModBlocks.SHADOW_CABINET.get(), "Shadow Cabinet");
         add(ModBlocks.WIND_MOOR_CABINET.get(), "Wind Moor Cabinet");
+
+        add(ModBlocks.DYEDREAM_FRUIT_CRATE.get(), "Dyedream Fruit Crate");
+        add(ModBlocks.FIG_CRATE.get(), "Fig Crate");
+        add(ModBlocks.PINEAPPLE_CRATE.get(), "Pineapple Crate");
 
         add("itemGroup.pasterdelight.creative_mode_tab","PasterDelight");
 

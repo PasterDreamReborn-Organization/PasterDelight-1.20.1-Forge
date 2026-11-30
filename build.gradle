@@ -83,7 +83,7 @@ dependencies {
     }
 
     implementation fg.deobf("blank:FarmersDelight:1.20.1-1.3.1")
-    implementation fg.deobf("blank:PasterDream-Reborn:0.9.0-forge-1.20.1-beta2")
+    implementation fg.deobf("blank:PasterDream-Reborn:1.0.0-forge-1.20.1-fix1")
     implementation fg.deobf("blank:curios-forge:5.14.1+1.20.1")
     implementation fg.deobf("blank:geckolib-forge-1.20.1:4.8.3")
     implementation fg.deobf("blank:Patchouli:1.20.1-85-FORGE")

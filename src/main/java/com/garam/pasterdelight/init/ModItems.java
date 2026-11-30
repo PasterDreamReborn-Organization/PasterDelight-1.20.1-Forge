@@ -118,12 +118,30 @@ public class ModItems {
         }
     });
 
+    public static final RegistryObject<Item> STEAMED_RICE_WITH_FRESH_MUSHROOMS = ITEMS.register("steamed_rice_with_fresh_mushrooms", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties().stacksTo(16).food(new FoodProperties.Builder()
+            .effect(() -> new MobEffectInstance(vectorwing.farmersdelight.common.registry.ModEffects.NOURISHMENT.get(), 6000,0),1)
+            .nutrition(16).saturationMod(0.8f).build())){
+        @Override
+        protected void onFoodSpecial(LivingEntity entity, Level level)
+        {
+            if (!level.isClientSide && entity instanceof Player player && !player.isCreative())
+            {
+                ItemStack containerStack = new ItemStack(Items.BOWL);
+                if (!player.getInventory().add(containerStack))
+                {
+                    player.drop(containerStack, false);
+                }
+            }
+        }
+    });
+
     // 凤梨类
     public static final RegistryObject<Item> PINEAPPLE = ITEMS.register("pineapple", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder()
                     .nutrition(3).saturationMod(0.5f).build())));
     // 凤梨吸芽（凤梨作物的“种子”）
     public static final RegistryObject<Item> PINEAPPLE_SUCKER = ITEMS.register("pineapple_sucker",
             () -> new BlockItem(ModBlocks.PINEAPPLE_CROP.get(), new Item.Properties()));
+
     public static final RegistryObject<Item> PINEAPPLE_WITH_WOLF_TAIL = ITEMS.register("pineapple_with_wolf_tail", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder()
             .nutrition(8).saturationMod(0.5f).build()).rarity(Rarity.RARE)){
         @Override
@@ -231,7 +249,10 @@ public class ModItems {
     public static final RegistryObject<Item> SHADOW_CABINET = ITEMS.register("shadow_cabinet", () -> new FuelBlockItem(ModBlocks.SHADOW_CABINET.get(), new Item.Properties(), 300));
     public static final RegistryObject<Item> WIND_MOOR_CABINET = ITEMS.register("wind_moor_cabinet", () -> new FuelBlockItem(ModBlocks.WIND_MOOR_CABINET.get(), new Item.Properties(), 300));
 
-    // 存储类方块（箱装染梦果，无花果，眠椰，凤梨）
+    // 存储类方块（箱装染梦果，无花果，凤梨）
+    public static final RegistryObject<Item> DYEDREAM_FRUIT_CRATE = ITEMS.register("dyedream_fruit_crate", () -> new BlockItem(ModBlocks.DYEDREAM_FRUIT_CRATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FIG_CRATE = ITEMS.register("fig_crate", () -> new BlockItem(ModBlocks.FIG_CRATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PINEAPPLE_CRATE = ITEMS.register("pineapple_crate", () -> new BlockItem(ModBlocks.PINEAPPLE_CRATE.get(), new Item.Properties()));
 
 
     public static void register(IEventBus eventBus) {

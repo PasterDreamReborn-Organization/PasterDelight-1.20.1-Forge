@@ -51,6 +51,22 @@ public class ModBlockTagsProvider extends BlockTagsProvider
                 .add(ModBlocks.DYEDREAM_CABINET.get())
                 .add(ModBlocks.SLUMBER_PALM_CABINET.get())
                 .add(ModBlocks.SHADOW_CABINET.get())
+                .add(ModBlocks.WIND_MOOR_CABINET.get())
+                .add(ModBlocks.DYEDREAM_FRUIT_CRATE.get())
+                .add(ModBlocks.FIG_CRATE.get())
+                .add(ModBlocks.PINEAPPLE_CRATE.get());
+
+        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("farmersdelight", "cabinets")))
+                .add(ModBlocks.DYEDREAM_CABINET.get())
+                .add(ModBlocks.SLUMBER_PALM_CABINET.get())
+                .add(ModBlocks.SHADOW_CABINET.get())
                 .add(ModBlocks.WIND_MOOR_CABINET.get());
+
+        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/dyedream_fruit")))
+                .add(ModBlocks.DYEDREAM_FRUIT_CRATE.get());
+        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/fig")))
+                .add(ModBlocks.FIG_CRATE.get());
+        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/pineapple")))
+                .add(ModBlocks.PINEAPPLE_CRATE.get());
     }
 }

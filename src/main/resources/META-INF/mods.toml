@@ -26,7 +26,7 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="pasterdream"
     mandatory=true
-    versionRange="[0.9.0-forge-1.20.1-beta2,)"
+    versionRange="[1.0.0-forge-1.20.1,)"
     ordering="AFTER"
     side="BOTH"
 

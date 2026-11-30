@@ -61,12 +61,13 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> consumer) {
-        KnifeRecipes(consumer);
+        ToolRecipes(consumer);
         CookingRecipes(consumer);
+        DecorateRecipes(consumer);
     }
 
-    // 刀合成配方
-    private void KnifeRecipes(Consumer<FinishedRecipe> consumer) {
+    // 工具合成配方
+    private void ToolRecipes(Consumer<FinishedRecipe> consumer) {
         SmithingTransformRecipeBuilder.smithing(
                         Ingredient.of(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_BUD_NUGGET.get()),
                         Ingredient.of(ModItems.TITANIUM_KNIFE.get()),
@@ -203,18 +204,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
                 .save(consumer);
 
-        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SHROOMCLAW_ENERGY.get(), 1, NORMAL_COOKING, MEDIUM_EXP,
-                        com.pasterdream.pasterdreammod.init.ModItems.GLASS_CUP.get())
-                .addIngredient(vectorwing.farmersdelight.common.registry.ModItems.HOT_COCOA.get())
-                .addIngredient(com.pasterdream.pasterdreammod.init.ModItems.SHADOW_FUNGUS.get())
-                .addIngredient(com.pasterdream.pasterdreammod.init.ModItems.SHADOW_ROOTS.get())
-                .addIngredient(com.pasterdream.pasterdreammod.init.ModItems.NIGHTMARE_FUEL.get())
-                .addIngredient(Items.SUGAR)
-                .addIngredient(Items.SUGAR)
-                .unlockedByItems("has_nightmare_fuel", com.pasterdream.pasterdreammod.init.ModItems.NIGHTMARE_FUEL.get())
-                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
-                .save(consumer);
-
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get(), 1, NORMAL_COOKING, MEDIUM_EXP,
                         Items.BOWL)
                 .addIngredient(com.pasterdream.pasterdreammod.init.ModItems.LIGHT_BALL.get())
@@ -307,6 +296,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy(getHasName(Items.BREAD), has(Items.BREAD))
                 .save(consumer);
 
+        // 蘑爪
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SHROOMCLAW_ENERGY.get())
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.GLASS_CUP.get())
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.SALT.get())
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.SHADOW_FUNGUS.get())
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.NIGHTMARE_FUEL.get())
+                .requires(Items.SUGAR,2)
+                .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.SHADOW_FUNGUS.get()), has(com.pasterdream.pasterdreammod.init.ModItems.SHADOW_FUNGUS.get()))
+                .save(consumer);
+
         // 美西螈特饮（保留美西螈桶）
         saveAxolotlDrink(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MARTINI_GLASS_OF_AXOLOTL_SPECIAL_DRINK.get(),2)
                 .requires(com.pasterdream.pasterdreammod.init.ModItems.MARTINI_GLASS.get(),2)
@@ -315,8 +314,11 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(com.pasterdream.pasterdreammod.init.ModItems.BLUE_DEW.get(),2)
                 .unlockedBy(getHasName(Items.AXOLOTL_BUCKET), has(Items.AXOLOTL_BUCKET)),
                 consumer, "martini_glass_of_axolotl_special_drink");
+    }
 
-        //橱柜
+    // 装饰类方块合成配方
+    private void DecorateRecipes(Consumer<FinishedRecipe> consumer) {
+        // ===== 橱柜 =====
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_CABINET.get())
                 .pattern("aaa")
                 .pattern("b b")
@@ -353,5 +355,44 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('b', com.pasterdream.pasterdreammod.init.ModItems.WIND_MOOR_TRAPDOOR.get())
                 .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.WIND_MOOR_SLAB.get()), has(com.pasterdream.pasterdreammod.init.ModItems.WIND_MOOR_TRAPDOOR.get()))
                 .save(consumer);
+
+        // ===== 存储类方块 =====
+        // 箱装染梦果
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DYEDREAM_FRUIT_CRATE.get())
+                .pattern("aaa")
+                .pattern("aaa")
+                .pattern("aaa")
+                .define('a', com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get())
+                .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get()), has(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get()))
+                .save(consumer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get(), 9)
+                .requires(ModBlocks.DYEDREAM_FRUIT_CRATE.get())
+                .unlockedBy(getHasName(ModBlocks.DYEDREAM_FRUIT_CRATE.get()), has(ModBlocks.DYEDREAM_FRUIT_CRATE.get()))
+                .save(consumer, PasterDelight.MOD_ID + ":dyedream_fruit_from_crate");
+        // 箱装无花果
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FIG_CRATE.get())
+                .pattern("aaa")
+                .pattern("aaa")
+                .pattern("aaa")
+                .define('a', com.pasterdream.pasterdreammod.init.ModItems.FIG.get())
+                .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.FIG.get()), has(com.pasterdream.pasterdreammod.init.ModItems.FIG.get()))
+                .save(consumer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, com.pasterdream.pasterdreammod.init.ModItems.FIG.get(), 9)
+                .requires(ModBlocks.FIG_CRATE.get())
+                .unlockedBy(getHasName(ModBlocks.FIG_CRATE.get()), has(ModBlocks.FIG_CRATE.get()))
+                .save(consumer, PasterDelight.MOD_ID + ":fig_from_crate");
+
+        // 箱装凤梨
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.PINEAPPLE_CRATE.get())
+                .pattern("aaa")
+                .pattern("aaa")
+                .pattern("aaa")
+                .define('a', ModItems.PINEAPPLE.get())
+                .unlockedBy(getHasName(ModItems.PINEAPPLE.get()), has(ModItems.PINEAPPLE.get()))
+                .save(consumer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.PINEAPPLE.get(), 9)
+                .requires(ModBlocks.PINEAPPLE_CRATE.get())
+                .unlockedBy(getHasName(ModBlocks.PINEAPPLE_CRATE.get()), has(ModBlocks.PINEAPPLE_CRATE.get()))
+                .save(consumer, PasterDelight.MOD_ID + ":pineapple_from_crate");
     }
 }

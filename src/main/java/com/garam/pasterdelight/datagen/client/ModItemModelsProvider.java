@@ -42,6 +42,7 @@ public class ModItemModelsProvider extends ItemModelProvider {
         basicItem(ModItems.PINEAPPLE.get());
         basicItem(ModItems.PINEAPPLE_WITH_WOLF_TAIL.get());
         basicItem(ModItems.PINEAPPLE_SUCKER.get());
+        basicItem(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get());
     }
 
     @Override

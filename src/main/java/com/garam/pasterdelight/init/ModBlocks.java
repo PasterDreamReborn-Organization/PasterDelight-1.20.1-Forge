@@ -1,13 +1,14 @@
 package com.garam.pasterdelight.init;
 
 import com.garam.pasterdelight.PasterDelight;
-import com.garam.pasterdelight.world.block.pineapple.PineappleCropBlock;
+import com.garam.pasterdelight.world.block.cropblock.PineappleCropBlock;
 import com.garam.pasterdelight.world.block.pasterdelightpie.PasterDelightPieBlock;
 import com.garam.pasterdelight.world.block.pasterdelightcookingpot.moltengoldcookingpot.MoltenGoldCookingPotBlock;
 import com.garam.pasterdelight.world.block.pasterdelightskillet.dyedreamalloyskillet.DyedreamAlloySkilletBlock;
 import com.garam.pasterdelight.world.block.pasterdelightskillet.moltengoldskillet.MoltenGoldSkilletBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -35,7 +36,13 @@ public class ModBlocks
     public static final RegistryObject<Block> PINEAPPLE_CROP = BLOCKS.register("pineapple_crop",
             () -> new PineappleCropBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT).randomTicks()));
 
-    // 存储类方块（箱装染梦果，无花果，眠椰，凤梨）
+    // 存储类方块（箱装染梦果，无花果，凤梨）
+    public static final RegistryObject<Block> DYEDREAM_FRUIT_CRATE = BLOCKS.register("dyedream_fruit_crate",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RegistryObject<Block> FIG_CRATE = BLOCKS.register("fig_crate",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RegistryObject<Block> PINEAPPLE_CRATE = BLOCKS.register("pineapple_crate",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
 
     //橱柜
     public static final RegistryObject<Block> DYEDREAM_CABINET = BLOCKS.register("dyedream_cabinet", () -> new CabinetBlock(BlockBehaviour.Properties.copy(Blocks.BARREL)));
