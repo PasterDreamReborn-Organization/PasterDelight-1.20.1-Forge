@@ -64,6 +64,8 @@ public class ModZhCnProvider extends LanguageProvider {
         add(ModItems.SHROOMCLAW_ENERGY.get(),"蘑爪");
         add("fluid.pasterdelight.shroomclaw_energy","蘑爪（流体）");
         add("tooltip.pasterdelight.shroomclaw_energy","§7§o--释放暗影怪");
+        add(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get(),"流明荧光酱");
+        add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get(),"鲜菇炊饭");
         add(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get(),"染梦果派切片");
         add(ModItems.DYEDREAM_FRUIT_PIE.get(),"染梦果派");
         add(ModItems.FIG_PIE_SLICE.get(),"无花果派切片");
@@ -82,9 +84,6 @@ public class ModZhCnProvider extends LanguageProvider {
         add("tooltip.pasterdelight.pineapple_with_wolf_tail.easter_egg_7","§e记事微存强迫，自是有意使句段整齐。");
         add("tooltip.pasterdelight.pineapple_with_wolf_tail.easter_egg_8","§e凤梨驱复读机，输入凤梨可走哪读哪。");
         add("tooltip.pasterdelight.pineapple_with_wolf_tail.easter_egg_9","§e忌勿伸手触摸，望汝能珍爱生命可贵。");
-
-
-        add(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get(),"流明荧光酱");
 
         // 工具类方块
         add(ModBlocks.MOLTEN_GOLD_COOKING_POT.get(), "炙焰金厨锅");
@@ -107,6 +106,10 @@ public class ModZhCnProvider extends LanguageProvider {
         add(ModBlocks.SLUMBER_PALM_CABINET.get(), "眠椰木橱柜");
         add(ModBlocks.SHADOW_CABINET.get(), "阴影木橱柜");
         add(ModBlocks.WIND_MOOR_CABINET.get(), "风泊木橱柜");
+
+        add(ModBlocks.DYEDREAM_FRUIT_CRATE.get(), "箱装染梦果");
+        add(ModBlocks.FIG_CRATE.get(), "箱装无花果");
+        add(ModBlocks.PINEAPPLE_CRATE.get(), "箱装凤梨");
 
         //创造模式物品栏
         add("itemGroup.pasterdelight.creative_mode_tab","帕斯特乐事");

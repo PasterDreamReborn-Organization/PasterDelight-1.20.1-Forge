@@ -27,6 +27,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SHROOMCLAW_ENERGY.get());
                         output.accept(ModItems.MARTINI_GLASS_OF_AXOLOTL_SPECIAL_DRINK.get());
                         output.accept(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get());
+                        output.accept(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get());
                         output.accept(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get());
                         output.accept(ModItems.FIG_PIE_SLICE.get());
                         output.accept(ModItems.DYEDREAM_FRUIT_PIE.get());
@@ -49,6 +50,10 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.SLUMBER_PALM_CABINET.get());
                         output.accept(ModBlocks.SHADOW_CABINET.get());
                         output.accept(ModBlocks.WIND_MOOR_CABINET.get());
+
+                        output.accept(ModBlocks.DYEDREAM_FRUIT_CRATE.get());
+                        output.accept(ModBlocks.FIG_CRATE.get());
+                        output.accept(ModBlocks.PINEAPPLE_CRATE.get());
                     })
                     .build());
 

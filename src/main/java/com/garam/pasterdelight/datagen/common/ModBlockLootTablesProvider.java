@@ -2,7 +2,7 @@ package com.garam.pasterdelight.datagen.common;
 
 import com.garam.pasterdelight.init.ModBlocks;
 import com.garam.pasterdelight.init.ModItems;
-import com.garam.pasterdelight.world.block.pineapple.PineappleCropBlock;
+import com.garam.pasterdelight.world.block.cropblock.PineappleCropBlock;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
@@ -64,6 +64,10 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider
         dropSelf(ModBlocks.SLUMBER_PALM_CABINET.get());
         dropSelf(ModBlocks.SHADOW_CABINET.get());
         dropSelf(ModBlocks.WIND_MOOR_CABINET.get());
+
+        dropSelf(ModBlocks.DYEDREAM_FRUIT_CRATE.get());
+        dropSelf(ModBlocks.FIG_CRATE.get());
+        dropSelf(ModBlocks.PINEAPPLE_CRATE.get());
     }
 
     @Override

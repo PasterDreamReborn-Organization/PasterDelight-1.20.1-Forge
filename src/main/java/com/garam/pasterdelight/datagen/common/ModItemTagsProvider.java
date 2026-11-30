@@ -1,6 +1,7 @@
 package com.garam.pasterdelight.datagen.common;
 
 import com.garam.pasterdelight.PasterDelight;
+import com.garam.pasterdelight.init.ModBlocks;
 import com.garam.pasterdelight.init.ModItems;
 import com.garam.pasterdelight.tags.ModItemTags;
 import net.minecraft.core.HolderLookup;
@@ -94,7 +95,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("create", "upright_on_belt")))
                 .add(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get())
                 .add(ModItems.DYEDREAM_FRUIT_PIE.get())
-                .add(ModItems.FIG_PIE.get());
+                .add(ModItems.FIG_PIE.get())
+                .add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get());
 
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("farmersdelight", "pies")))
                 .add(ModItems.DYEDREAM_FRUIT_PIE.get())
@@ -103,6 +105,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("farmersdelight", "sweets")))
                 .add(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get())
                 .add(ModItems.FIG_PIE_SLICE.get());
+
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("farmersdelight", "meals")))
+                .add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get());
 
         // 带有该标签的食物走 san 恢复系统：把农夫乐事的 meals 标签整包纳入
         tag(ModItemTags.RECOVER_SANITY)
@@ -123,5 +128,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.SLUMBER_PALM_CABINET.get())
                 .add(ModItems.SHADOW_CABINET.get())
                 .add(ModItems.WIND_MOOR_CABINET.get());
+
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/dyedream_fruit")))
+                .add(ModItems.DYEDREAM_FRUIT_CRATE.get());
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/fig")))
+                .add(ModItems.FIG_CRATE.get());
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/pineapple")))
+                .add(ModItems.PINEAPPLE_CRATE.get());
     }
 }
