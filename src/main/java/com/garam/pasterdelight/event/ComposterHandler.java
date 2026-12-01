@@ -16,5 +16,6 @@ public class ComposterHandler
         ComposterBlock.COMPOSTABLES.put(ModItems.PINEAPPLE_SUCKER.get(), 0.30F);
         ComposterBlock.COMPOSTABLES.put(ModItems.DYEDREAM_FRUIT_PIE.get(), 1.0F);
         ComposterBlock.COMPOSTABLES.put(ModItems.FIG_PIE.get(), 1.0F);
+        ComposterBlock.COMPOSTABLES.put(ModItems.PINEAPPLE.get(), 0.65F);
     }
 }

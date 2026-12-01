@@ -57,11 +57,21 @@ public class ModEnUsProvider extends LanguageProvider {
 
         add(ModItems.GLASS_CUP_OF_BARLEY_TEA.get(),"Glass Cup of Barley Tea");
         add("fluid.pasterdelight.barley_tea","Barley Tea (fluid)");
-        add(ModItems.GLASS_CUP_OF_FIG_JUICE.get(),"Glass Cup Of Barley Tea");
-        add("fluid.pasterdelight.fig_juice","Glass Cup Of Barley Tea (fluid)");
+        add(ModItems.GLASS_CUP_OF_FIG_JUICE.get(),"Glass Cup Of Fig Juice");
+        add("fluid.pasterdelight.fig_juice","Glass Cup Of Fig Juice (fluid)");
         add(ModItems.MARTINI_GLASS_OF_AXOLOTL_SPECIAL_DRINK.get(),"Martini Glass Of Axolotl Special Drink");
         add("fluid.pasterdelight.axolotl_special_drink","Axolotl Special Drink (fluid)");
         add("tooltip.pasterdelight.martini_glass_of_axolotl_special_drink","§7§o--Don't worry, the axolotl just took a little Blue Dew bath in the cup");
+        add("effect.pasterdelight.axolotl_grace", "Axolotl's Grace");
+        add("effect.pasterdelight.axolotl_grace.description", "While this effect is active, increases movement speed in rain or thunderstorms, and boosts swimming speed in water.");
+        add(ModItems.MARTINI_GLASS_OF_DYEDREAM_SMOOTHIE.get(),"Martini Glass Of Dyedream Smoothie");
+        add("tooltip.pasterdelight.martini_glass_of_dyedream_smoothie","§7▪ §9After eating, reduces the player's burning time by 3 seconds.");
+        add("fluid.pasterdelight.dyedream_smoothie","Dyedream Smoothie (fluid)");
+        add(ModItems.MARTINI_GLASS_OF_SNOW_LOTUS_ICE_CREAM.get(),"Martini Glass Of Snow Lotus Ice Cream");
+        add("tooltip.pasterdelight.martini_glass_of_snow_lotus_ice_cream.1","§7▪ §9After eating, immediately extinguishes any fire on the player.");
+        add("tooltip.pasterdelight.martini_glass_of_snow_lotus_ice_cream.2","§7▪ §9If the player is currently in the dream world, immediately sends them back to the Overworld.");
+        add("tooltip.pasterdelight.martini_glass_of_snow_lotus_ice_cream.3","§7▪ §9When eaten in reality, freezes all mobs within a 5-block range.");
+        add("fluid.pasterdelight.snow_lotus_ice_cream","Snow Lotus Ice Cream (fluid)");
         add(ModItems.SHROOMCLAW_ENERGY.get(),"Shroomclaw Energy");
         add("fluid.pasterdelight.shroomclaw_energy","Shroomclaw Energy (fluid)");
         add("tooltip.pasterdelight.shroomclaw_energy","§7§o--Unleash the Shadow Monster");
@@ -101,6 +111,11 @@ public class ModEnUsProvider extends LanguageProvider {
         add("tooltip.pasterdelight.molten_gold_skillet.5", "§7§o--A \"Kun Jin Kao\" in my left hand, a \"0xCC 0xCC 0xCC\" in my right");
 
         add(ModBlocks.DYEDREAM_ALLOY_SKILLET.get(), "Dyedream Alloy Skillet");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.1", "§7▪ §9A special skillet that lets you input raw materials via external logistics.");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.2", "§7▪ §9The generated product won't come out as a drop; it will stay in the skillet. Right-click to take it out.");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.3", "§7▪ §9When there's a container below, automatically put the skillet's output into it.");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.4", "§7▪ §9While cooking, restores sanity to nearby players.");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.5", "§7§o--Patent pending, patent no. PD XXXX X XXXXXX, all rights reserved");
 
         add(ModBlocks.DYEDREAM_CABINET.get(), "Dyedream Cabinet");
         add(ModBlocks.SLUMBER_PALM_CABINET.get(), "Slumber Palm Cabinet");

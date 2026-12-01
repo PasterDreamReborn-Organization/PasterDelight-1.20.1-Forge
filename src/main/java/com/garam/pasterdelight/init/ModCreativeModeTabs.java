@@ -26,6 +26,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.GLASS_CUP_OF_FIG_JUICE.get());
                         output.accept(ModItems.SHROOMCLAW_ENERGY.get());
                         output.accept(ModItems.MARTINI_GLASS_OF_AXOLOTL_SPECIAL_DRINK.get());
+                        output.accept(ModItems.MARTINI_GLASS_OF_DYEDREAM_SMOOTHIE.get());
+                        output.accept(ModItems.MARTINI_GLASS_OF_SNOW_LOTUS_ICE_CREAM.get());
                         output.accept(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get());
                         output.accept(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get());
                         output.accept(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get());

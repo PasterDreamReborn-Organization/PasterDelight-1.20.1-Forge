@@ -135,5 +135,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.FIG_CRATE.get());
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/pineapple")))
                 .add(ModItems.PINEAPPLE_CRATE.get());
+
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "fruits")))
+                .add(ModItems.PINEAPPLE.get());
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "fruits/pineapple")))
+                .add(ModItems.PINEAPPLE.get());
     }
 }

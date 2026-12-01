@@ -61,6 +61,14 @@ public class ModZhCnProvider extends LanguageProvider {
         add("tooltip.pasterdelight.martini_glass_of_axolotl_special_drink","§7§o--不用担心，美西螈只是到杯子里洗了个蔚蓝露滴澡");
         add("effect.pasterdelight.axolotl_grace", "美西螈的恩惠");
         add("effect.pasterdelight.axolotl_grace.description", "拥有该效果时，在雨天或雷雨天提高移动速度，并提升在水中的游泳速度。");
+        add(ModItems.MARTINI_GLASS_OF_DYEDREAM_SMOOTHIE.get(),"梦染冰沙");
+        add("tooltip.pasterdelight.martini_glass_of_dyedream_smoothie","§7▪ §9食用后，减少玩家3秒燃烧时间。");
+        add("fluid.pasterdelight.dyedream_smoothie","梦染冰沙（流体）");
+        add(ModItems.MARTINI_GLASS_OF_SNOW_LOTUS_ICE_CREAM.get(),"雪莲冰淇淋");
+        add("tooltip.pasterdelight.martini_glass_of_snow_lotus_ice_cream.1","§7▪ §9食用后，立刻熄灭玩家身上的火。");
+        add("tooltip.pasterdelight.martini_glass_of_snow_lotus_ice_cream.2","§7▪ §9如果玩家现在在梦境，立刻将玩家送回主世界。");
+        add("tooltip.pasterdelight.martini_glass_of_snow_lotus_ice_cream.3","§7▪ §9在现实食用时，冰冻5格范围内的所有生物。");
+        add("fluid.pasterdelight.snow_lotus_ice_cream","雪莲冰淇淋（流体）");
         add(ModItems.SHROOMCLAW_ENERGY.get(),"蘑爪");
         add("fluid.pasterdelight.shroomclaw_energy","蘑爪（流体）");
         add("tooltip.pasterdelight.shroomclaw_energy","§7§o--释放暗影怪");
@@ -101,6 +109,11 @@ public class ModZhCnProvider extends LanguageProvider {
         add("tooltip.pasterdelight.molten_gold_skillet.5", "§7§o--左手一个锟斤拷，右手直呼烫烫烫");
 
         add(ModBlocks.DYEDREAM_ALLOY_SKILLET.get(), "染梦合金煎锅");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.1", "§7▪ §9可使用外部物流输入原材料的特殊煎锅");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.2", "§7▪ §9生成的产物不会以掉落物的形式调出来，而是仍然留在煎锅中，右键以取出");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.3", "§7▪ §9下方有容器时，自动将煎锅输出物放入其中");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.4", "§7▪ §9处于烹饪状态时，为周围玩家回复理智");
+        add("tooltip.pasterdelight.dyedream_alloy_skillet.5", "§7§o--已申请专利，专利号PDX X XXX，保留所有权利");
 
         add(ModBlocks.DYEDREAM_CABINET.get(), "染梦木橱柜");
         add(ModBlocks.SLUMBER_PALM_CABINET.get(), "眠椰木橱柜");
