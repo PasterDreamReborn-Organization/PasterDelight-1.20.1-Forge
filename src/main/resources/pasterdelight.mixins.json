@@ -17,7 +17,8 @@
     "SkilletRendererAccessor",
     "SkilletItemMixin",
     "SkilletEventsMixin",
-    "EnchantmentHelperBuiltInEnchantmentsMixin"
+    "EnchantmentHelperBuiltInEnchantmentsMixin",
+    "WolfMixin"
   ],
   "client":
   [

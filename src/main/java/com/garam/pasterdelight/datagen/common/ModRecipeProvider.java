@@ -9,6 +9,7 @@ import com.pasterdream.pasterdreammod.init.ModRecipes;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -163,6 +164,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.MOLTEN_GOLD_INGOT.get()),
                         has(com.pasterdream.pasterdreammod.init.ModItems.MOLTEN_GOLD_INGOT.get()))
                 .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModBlocks.DYEDREAM_ALLOY_SKILLET.get())
+                .pattern(" aa")
+                .pattern(" aa")
+                .pattern("b  ")
+                .define('a', com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_ALLOY_INGOT.get())
+                .define('b', com.pasterdream.pasterdreammod.init.ModItems.TITANIUM_INGOT.get())
+                .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.TITANIUM_INGOT.get()),
+                        has(com.pasterdream.pasterdreammod.init.ModItems.TITANIUM_INGOT.get()))
+                .save(consumer);
     }
     // 烹饪配方
     private void CookingRecipes(Consumer<FinishedRecipe> consumer){
@@ -314,6 +325,23 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(com.pasterdream.pasterdreammod.init.ModItems.BLUE_DEW.get(),2)
                 .unlockedBy(getHasName(Items.AXOLOTL_BUCKET), has(Items.AXOLOTL_BUCKET)),
                 consumer, "martini_glass_of_axolotl_special_drink");
+
+        // 梦染冰沙
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MARTINI_GLASS_OF_DYEDREAM_SMOOTHIE.get())
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.MARTINI_GLASS.get(),2)
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_ICE.get(),2)
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get(),2)
+                .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get()), has(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get()))
+                .save(consumer);
+        // 雪莲冰淇淋
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MARTINI_GLASS_OF_SNOW_LOTUS_ICE_CREAM.get())
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.MARTINI_GLASS.get())
+                .requires(Items.ICE)
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.GLASS_JAR_OF_MILK.get())
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.WHITE_COROLLA.get())
+                .requires(Items.SUGAR,2)
+                .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.WHITE_COROLLA.get()), has(com.pasterdream.pasterdreammod.init.ModItems.WHITE_COROLLA.get()))
+                .save(consumer);
     }
 
     // 装饰类方块合成配方
