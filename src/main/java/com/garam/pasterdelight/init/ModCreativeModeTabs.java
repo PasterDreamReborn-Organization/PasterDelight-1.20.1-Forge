@@ -30,6 +30,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MARTINI_GLASS_OF_SNOW_LOTUS_ICE_CREAM.get());
                         output.accept(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get());
                         output.accept(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get());
+                        output.accept(ModItems.DREAMING_LOTUS_SEED.get());
+                        output.accept(ModItems.MISTY_DREAMING_LOTUS_SEED.get());
+                        output.accept(ModItems.CLOUD_DREAM_LOTUS_SEED_SOUP.get());
                         output.accept(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get());
                         output.accept(ModItems.FIG_PIE_SLICE.get());
                         output.accept(ModItems.DYEDREAM_FRUIT_PIE.get());

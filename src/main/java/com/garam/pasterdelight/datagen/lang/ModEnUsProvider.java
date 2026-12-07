@@ -64,6 +64,7 @@ public class ModEnUsProvider extends LanguageProvider {
         add("tooltip.pasterdelight.martini_glass_of_axolotl_special_drink","§7§o--Don't worry, the axolotl just took a little Blue Dew bath in the cup");
         add("effect.pasterdelight.axolotl_grace", "Axolotl's Grace");
         add("effect.pasterdelight.axolotl_grace.description", "While this effect is active, increases movement speed in rain or thunderstorms, and boosts swimming speed in water.");
+
         add(ModItems.MARTINI_GLASS_OF_DYEDREAM_SMOOTHIE.get(),"Martini Glass Of Dyedream Smoothie");
         add("tooltip.pasterdelight.martini_glass_of_dyedream_smoothie","§7▪ §9After eating, reduces the player's burning time by 3 seconds.");
         add("fluid.pasterdelight.dyedream_smoothie","Dyedream Smoothie (fluid)");
@@ -77,6 +78,11 @@ public class ModEnUsProvider extends LanguageProvider {
         add("tooltip.pasterdelight.shroomclaw_energy","§7§o--Unleash the Shadow Monster");
         add(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get(),"Light Ball Fluorescent Sauce");
         add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get(),"Steamed Rice With Fresh Mushrooms");
+        add(ModItems.DREAMING_LOTUS_SEED.get(),"Dreaming Lotus Seed");
+        add(ModItems.MISTY_DREAMING_LOTUS_SEED.get(),"Misty Dreaming Lotus Seed");
+        add(ModItems.CLOUD_DREAM_LOTUS_SEED_SOUP.get(),"Cloud Dream Lotus Seed Soup");
+        add("effect.pasterdelight.cloud_stepping", "Cloud Stepping");
+        add("effect.pasterdelight.cloud_stepping.description", "Grant Jump Boost II, immunity to fall damage, and gain Blink cooldown reduction.");
         add(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get(),"Dyedream Fruit Pie Slice");
         add(ModItems.DYEDREAM_FRUIT_PIE.get(),"Dyedream Fruit Pie");
         add(ModItems.FIG_PIE_SLICE.get(),"Fig Pie Slice");

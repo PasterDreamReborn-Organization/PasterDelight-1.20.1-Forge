@@ -107,7 +107,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.FIG_PIE_SLICE.get());
 
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("farmersdelight", "meals")))
-                .add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get());
+                .add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get())
+                .add(ModItems.CLOUD_DREAM_LOTUS_SEED_SOUP.get());
 
         // 带有该标签的食物走 san 恢复系统：把农夫乐事的 meals 标签整包纳入
         tag(ModItemTags.RECOVER_SANITY)
