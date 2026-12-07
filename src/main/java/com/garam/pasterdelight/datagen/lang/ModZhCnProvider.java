@@ -74,6 +74,11 @@ public class ModZhCnProvider extends LanguageProvider {
         add("tooltip.pasterdelight.shroomclaw_energy","§7§o--释放暗影怪");
         add(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get(),"流明荧光酱");
         add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get(),"鲜菇炊饭");
+        add(ModItems.DREAMING_LOTUS_SEED.get(),"染梦莲子");
+        add(ModItems.MISTY_DREAMING_LOTUS_SEED.get(),"迷梦莲子");
+        add(ModItems.CLOUD_DREAM_LOTUS_SEED_SOUP.get(),"云梦莲子汤");
+        add("effect.pasterdelight.cloud_stepping", "踏云");
+        add("effect.pasterdelight.cloud_stepping.description", "获得跳跃提升II的跳跃能力，免疫摔落伤害，并获得瞬身术冷却缩减。");
         add(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get(),"染梦果派切片");
         add(ModItems.DYEDREAM_FRUIT_PIE.get(),"染梦果派");
         add(ModItems.FIG_PIE_SLICE.get(),"无花果派切片");

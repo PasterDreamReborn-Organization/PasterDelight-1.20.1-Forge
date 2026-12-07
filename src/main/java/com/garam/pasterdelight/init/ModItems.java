@@ -253,6 +253,29 @@ public class ModItems {
         }
     });
 
+    // 莲子系列
+    public static final RegistryObject<Item> DREAMING_LOTUS_SEED = ITEMS.register("dreaming_lotus_seed", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties().meltDreamEnergyAdd(0.1f).food(new FoodProperties.Builder()
+            .nutrition(2).saturationMod(0.4f).build())));
+    public static final RegistryObject<Item> MISTY_DREAMING_LOTUS_SEED = ITEMS.register("misty_dreaming_lotus_seed", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties().meltDreamEnergyAdd(0.2f).food(new FoodProperties.Builder()
+            .nutrition(2).saturationMod(0.4f).build())));
+    public static final RegistryObject<Item> CLOUD_DREAM_LOTUS_SEED_SOUP = ITEMS.register("cloud_dream_lotus_seed_soup", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties().meltDreamEnergyAdd(0.6f).food(new FoodProperties.Builder()
+            .effect(() -> new MobEffectInstance(vectorwing.farmersdelight.common.registry.ModEffects.NOURISHMENT.get(), 3600,0),1)
+            .effect(() -> new MobEffectInstance(ModEffects.CLOUD_STEPPING.get(), 2400,0),1)
+            .nutrition(12).saturationMod(0.6f).build())){
+        @Override
+        protected void onFoodSpecial(LivingEntity entity, Level level)
+        {
+            if (!level.isClientSide && entity instanceof Player player && !player.isCreative())
+            {
+                ItemStack containerStack = new ItemStack(Items.BOWL);
+                if (!player.getInventory().add(containerStack))
+                {
+                    player.drop(containerStack, false);
+                }
+            }
+        }
+    });
+
     // ====== 工具类方块（橱柜一类的放在这里）======
 
     // 锅

@@ -1,6 +1,7 @@
 package com.garam.pasterdelight;
 
 import com.garam.pasterdelight.event.AxolotlGraceHandler;
+import com.garam.pasterdelight.event.CloudSteppingHandler;
 import com.garam.pasterdelight.event.MoltenGoldSkilletFireHandler;
 import com.garam.pasterdelight.event.TagsFoodHandler;
 import com.garam.pasterdelight.init.*;
@@ -56,6 +57,7 @@ public class PasterDelight
         MinecraftForge.EVENT_BUS.register(TagsFoodHandler.class);
         MinecraftForge.EVENT_BUS.register(MoltenGoldSkilletFireHandler.class);
         MinecraftForge.EVENT_BUS.register(AxolotlGraceHandler.class);
+        MinecraftForge.EVENT_BUS.register(CloudSteppingHandler.class);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)

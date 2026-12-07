@@ -65,6 +65,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         ToolRecipes(consumer);
         CookingRecipes(consumer);
         DecorateRecipes(consumer);
+        MaterialRecipes(consumer);
     }
 
     // 工具合成配方
@@ -223,6 +224,17 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(consumer);
 
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CLOUD_DREAM_LOTUS_SEED_SOUP.get(), 1, NORMAL_COOKING, MEDIUM_EXP,
+                        Items.BOWL)
+                .addIngredient(ModItems.DREAMING_LOTUS_SEED.get())
+                .addIngredient(ModItems.DREAMING_LOTUS_SEED.get())
+                .addIngredient(ModItems.MISTY_DREAMING_LOTUS_SEED.get())
+                .addIngredient(com.pasterdream.pasterdreammod.init.ModItems.CLOUD.get())
+                .addIngredient(com.pasterdream.pasterdreammod.init.ModItems.CLOUD.get())
+                .unlockedByItems("has_dreaming_lotus_seed", ModItems.DREAMING_LOTUS_SEED.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(consumer);
+
         // ====== 派 ======
         // 染梦果派
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.DYEDREAM_FRUIT_PIE.get())
@@ -342,6 +354,34 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(Items.SUGAR,2)
                 .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.WHITE_COROLLA.get()), has(com.pasterdream.pasterdreammod.init.ModItems.WHITE_COROLLA.get()))
                 .save(consumer);
+    }
+
+    // 材料类合成配方
+    private void MaterialRecipes(Consumer<FinishedRecipe> consumer){
+        // 染梦莲子：小刀切割冶梦莲
+        CuttingBoardRecipeBuilder.cuttingRecipe(
+                        Ingredient.of(com.pasterdream.pasterdreammod.init.ModItems.DREAMING_LOTUS.get()),
+                        Ingredient.of(ItemTags.create(
+                                ResourceLocation.fromNamespaceAndPath("farmersdelight", "tools/knives"))),
+                        ModItems.DREAMING_LOTUS_SEED.get(),
+                        2)
+                .addResultWithChance(ModItems.DREAMING_LOTUS_SEED.get(), 0.2f)
+                .addResultWithChance(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_DUST_PIECE.get(), 0.05f)
+                .unlockedBy("has_dreaming_lotus", has(com.pasterdream.pasterdreammod.init.ModItems.DREAMING_LOTUS.get()))
+                .save(consumer, PasterDelight.MOD_ID + ":cutting/dreaming_lotus_seed");
+
+        // 迷梦莲子：小刀切割迷梦冶梦莲
+        CuttingBoardRecipeBuilder.cuttingRecipe(
+                        Ingredient.of(com.pasterdream.pasterdreammod.init.ModItems.MISTY_DREAMING_LOTUS.get()),
+                        Ingredient.of(ItemTags.create(
+                                ResourceLocation.fromNamespaceAndPath("farmersdelight", "tools/knives"))),
+                        ModItems.MISTY_DREAMING_LOTUS_SEED.get(),
+                        2)
+                .addResultWithChance(ModItems.MISTY_DREAMING_LOTUS_SEED.get(), 0.2f)
+                .addResult(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_DUST.get())
+                .unlockedBy("has_misty_dreaming_lotus", has(com.pasterdream.pasterdreammod.init.ModItems.MISTY_DREAMING_LOTUS.get()))
+                .save(consumer, PasterDelight.MOD_ID + ":cutting/misty_dreaming_lotus_seed");
+
     }
 
     // 装饰类方块合成配方
