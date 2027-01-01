@@ -79,6 +79,8 @@ public class ModZhCnProvider extends LanguageProvider {
         add(ModItems.CLOUD_DREAM_LOTUS_SEED_SOUP.get(),"云梦莲子汤");
         add("effect.pasterdelight.cloud_stepping", "踏云");
         add("effect.pasterdelight.cloud_stepping.description", "获得跳跃提升II的跳跃能力，免疫摔落伤害，并获得瞬身术冷却缩减。");
+        add(ModItems.DYEDREAM_FRUIT_COOKIE.get(),"染梦果曲奇");
+        add(ModItems.FIG_COOKIE.get(),"无花果曲奇");
         add(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get(),"染梦果派切片");
         add(ModItems.DYEDREAM_FRUIT_PIE.get(),"染梦果派");
         add(ModItems.FIG_PIE_SLICE.get(),"无花果派切片");

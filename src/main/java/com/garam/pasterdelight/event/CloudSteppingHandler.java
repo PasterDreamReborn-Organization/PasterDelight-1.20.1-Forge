@@ -1,6 +1,8 @@
 package com.garam.pasterdelight.event;
 
 import com.garam.pasterdelight.init.ModEffects;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -17,7 +19,20 @@ public class CloudSteppingHandler {
         if (entity.hasEffect(ModEffects.CLOUD_STEPPING.get())) {
             Vec3 delta = entity.getDeltaMovement();
             entity.setDeltaMovement(delta.x, delta.y + JUMP_BOOST, delta.z);
+            spawnCloudParticles(entity);
         }
+    }
+
+    // 起跳时在脚下爆出一圈白色云粒子，呼应「踏云」的云朵意象
+    private static void spawnCloudParticles(LivingEntity entity) {
+        if (!(entity.level() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        serverLevel.sendParticles(
+                ParticleTypes.CLOUD,
+                entity.getX(), entity.getY() + 0.1, entity.getZ(),
+                16, 0.4, 0.1, 0.4, 0.05
+        );
     }
 
     @SubscribeEvent

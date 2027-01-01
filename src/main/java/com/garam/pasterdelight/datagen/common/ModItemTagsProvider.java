@@ -104,7 +104,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("farmersdelight", "sweets")))
                 .add(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get())
-                .add(ModItems.FIG_PIE_SLICE.get());
+                .add(ModItems.FIG_PIE_SLICE.get())
+                .add(ModItems.DYEDREAM_FRUIT_COOKIE.get())
+                .add(ModItems.FIG_COOKIE.get());
 
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("farmersdelight", "meals")))
                 .add(ModItems.STEAMED_RICE_WITH_FRESH_MUSHROOMS.get())

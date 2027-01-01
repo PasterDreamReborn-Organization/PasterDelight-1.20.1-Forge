@@ -83,6 +83,8 @@ public class ModEnUsProvider extends LanguageProvider {
         add(ModItems.CLOUD_DREAM_LOTUS_SEED_SOUP.get(),"Cloud Dream Lotus Seed Soup");
         add("effect.pasterdelight.cloud_stepping", "Cloud Stepping");
         add("effect.pasterdelight.cloud_stepping.description", "Grant Jump Boost II, immunity to fall damage, and gain Blink cooldown reduction.");
+        add(ModItems.DYEDREAM_FRUIT_COOKIE.get(),"Dyedream Fruit Cookie");
+        add(ModItems.FIG_COOKIE.get(),"Fig Cookie");
         add(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get(),"Dyedream Fruit Pie Slice");
         add(ModItems.DYEDREAM_FRUIT_PIE.get(),"Dyedream Fruit Pie");
         add(ModItems.FIG_PIE_SLICE.get(),"Fig Pie Slice");

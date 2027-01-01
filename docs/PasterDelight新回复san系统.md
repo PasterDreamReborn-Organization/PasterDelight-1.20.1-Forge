@@ -28,6 +28,8 @@
 | `cook_saturation_per_step` | 每多少饱和度增加一次料理时长 | 5 |
 | `cook_seconds_per_step` | 每次增加的料理时长（秒） | 30 |
 | `cook_saturation_per_level` | 每多少饱和度提升一级料理等级 | 15 |
+| `sweets_cook_seconds` | 甜品（sweets 标签）固定料理 buff 时长（秒） | 20 |
+| `sweets_give_cook_buff` | 甜品（sweets 标签）是否给予料理 buff | true |
 
 ---
 
@@ -47,6 +49,10 @@
 > 料理 buff 规则（默认值）：
 > - buff 时长（秒）= `cook_base_seconds` + `cook_seconds_per_step` × ⌊恢复饱食度 / `cook_saturation_per_step`⌋ = 30 + 30 × ⌊恢复饱食度 / 5⌋
 > - buff 等级 = ⌊恢复饱食度 / `cook_saturation_per_level`⌋ = ⌊恢复饱食度 / 15⌋；代码中 amplifier 从 0 起算（0 = Cook I，1 = Cook II）
+
+## `farmersdelight:sweets` 标签（固定料理 buff）
+
+> 带有农夫乐事 `sweets` 标签的轻食（原版蛋糕/曲奇、农夫乐事各类甜品、本模组的曲奇与派切片）固定给予 **20 秒料理 I**（level 0），不计饱食度，在 `TagsFoodHandler` 中直接判断该标签实现。
 
 ---
 

@@ -3,9 +3,9 @@ package com.garam.pasterdelight.init;
 import com.garam.pasterdelight.PasterDelight;
 import com.garam.pasterdelight.world.item.pasterdelightknife.knive.*;
 import com.pasterdream.pasterdreammod.helper.drinkandfoodproperties.PasterDreamDrinkAndFoodProperties;
-import com.pasterdream.pasterdreammod.world.item.ModToolTiers;
-import com.pasterdream.pasterdreammod.world.item.drinkandfooditem.PasterDreamDrinkItem;
-import com.pasterdream.pasterdreammod.world.item.drinkandfooditem.PasterDreamFoodItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModToolTiers;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.drinkandfooditem.PasterDreamDrinkItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.drinkandfooditem.PasterDreamFoodItem;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -128,12 +128,23 @@ public class ModItems {
         }
     });
 
+
+    // 曲奇
+    public static final RegistryObject<Item> DYEDREAM_FRUIT_COOKIE = ITEMS.register("dyedream_fruit_cookie", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties().useDuration(20)
+            .meltDreamEnergyAdd(0.1).food(new FoodProperties.Builder()
+                    .nutrition(2).saturationMod(0.1f).build())));
+
+    public static final RegistryObject<Item> FIG_COOKIE = ITEMS.register("fig_cookie", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties().useDuration(20)
+            .sanAdd(0.5).food(new FoodProperties.Builder()
+                    .nutrition(2).saturationMod(0.1f).build())));
+
+
+
     // 注册派 easy as a pie
     public static final RegistryObject<Item> DYEDREAM_FRUIT_PIE = ITEMS.register("dyedream_fruit_pie",
             () -> new BlockItem(ModBlocks.DYEDREAM_FRUIT_PIE.get(), new Item.Properties()));
     public static final RegistryObject<Item> DYEDREAM_FRUIT_PIE_SLICE = ITEMS.register("dyedream_fruit_pie_slice", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties()
             .sanAdd(1).meltDreamEnergyAdd(0.5).food(new FoodProperties.Builder()
-                    .effect(() -> new MobEffectInstance(com.pasterdream.pasterdreammod.init.ModEffects.COOK.get(), 1200, 0), 1.0f)
                     .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 400, 0), 1.0f)
                     .nutrition(5).saturationMod(0.4f).alwaysEat().build())));
 
@@ -147,7 +158,6 @@ public class ModItems {
             });
     public static final RegistryObject<Item> FIG_PIE_SLICE = ITEMS.register("fig_pie_slice", () -> new PasterDreamFoodItem(new PasterDreamDrinkAndFoodProperties()
             .sanAdd(1).food(new FoodProperties.Builder()
-                    .effect(() -> new MobEffectInstance(com.pasterdream.pasterdreammod.init.ModEffects.COOK.get(), 1200, 0), 1.0f)
                     .effect(() -> new MobEffectInstance(com.pasterdream.pasterdreammod.init.ModEffects.WINDPROOF.get(), 1200, 0), 1.0f)
                     .nutrition(5).saturationMod(0.4f).alwaysEat().build()))
     {
