@@ -2,7 +2,7 @@ package com.garam.pasterdelight.world.item.pasterdelightknife.knive;
 
 import com.garam.pasterdelight.world.item.pasterdelightknife.RecipeMultiplyingKnifeItem;
 import com.pasterdream.pasterdreammod.helper.cooldown.SkillCooldownHelper;
-import com.pasterdream.pasterdreammod.world.item.fluffywindalloy.FluffyWindAlloyTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.fluffywindalloytool.FluffyWindAlloyTool;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;

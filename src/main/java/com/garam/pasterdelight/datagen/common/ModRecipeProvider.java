@@ -266,6 +266,24 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_dyedream_fruit_pie", has(ModItems.DYEDREAM_FRUIT_PIE.get()))
                 .save(consumer, PasterDelight.MOD_ID + ":cutting/dyedream_fruit_pie");
 
+        // 染梦果曲奇
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DYEDREAM_FRUIT_COOKIE.get(), 8)
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get())
+                .requires(Items.WHEAT,2)
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.AMBER_CANDY.get())
+                .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get()),
+                        has(com.pasterdream.pasterdreammod.init.ModItems.DYEDREAM_FRUIT.get()))
+                .save(consumer);
+
+        // 无花果曲奇
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FIG_COOKIE.get(), 8)
+                .requires(com.pasterdream.pasterdreammod.init.ModItems.FIG.get())
+                .requires(Items.WHEAT,2)
+                .requires(Items.SUGAR)
+                .unlockedBy(getHasName(com.pasterdream.pasterdreammod.init.ModItems.FIG.get()),
+                        has(com.pasterdream.pasterdreammod.init.ModItems.FIG.get()))
+                .save(consumer);
+
         // 无花果派
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.FIG_PIE.get())
                 .pattern("bab")

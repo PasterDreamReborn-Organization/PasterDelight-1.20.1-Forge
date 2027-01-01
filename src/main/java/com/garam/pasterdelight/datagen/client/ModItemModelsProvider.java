@@ -38,6 +38,8 @@ public class ModItemModelsProvider extends ItemModelProvider {
         basicItem(ModItems.SHROOMCLAW_ENERGY.get());
         basicItem(ModItems.DYEDREAM_FRUIT_PIE.get());
         basicItem(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get());
+        basicItem(ModItems.DYEDREAM_FRUIT_COOKIE.get());
+        basicItem(ModItems.FIG_COOKIE.get());
         basicItem(ModItems.FIG_PIE.get());
         basicItem(ModItems.FIG_PIE_SLICE.get());
         basicItem(ModItems.LIGHT_BALL_FLUORESCENT_SAUCE.get());

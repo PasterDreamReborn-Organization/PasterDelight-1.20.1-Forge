@@ -33,6 +33,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.DREAMING_LOTUS_SEED.get());
                         output.accept(ModItems.MISTY_DREAMING_LOTUS_SEED.get());
                         output.accept(ModItems.CLOUD_DREAM_LOTUS_SEED_SOUP.get());
+                        output.accept(ModItems.DYEDREAM_FRUIT_COOKIE.get());
+                        output.accept(ModItems.FIG_COOKIE.get());
                         output.accept(ModItems.DYEDREAM_FRUIT_PIE_SLICE.get());
                         output.accept(ModItems.FIG_PIE_SLICE.get());
                         output.accept(ModItems.DYEDREAM_FRUIT_PIE.get());

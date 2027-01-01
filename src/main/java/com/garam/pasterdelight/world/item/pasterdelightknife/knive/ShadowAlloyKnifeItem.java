@@ -5,7 +5,7 @@ import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.pasterdream.pasterdreammod.helper.cooldown.SkillCooldownHelper;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
-import com.pasterdream.pasterdreammod.world.item.shadowalloytool.ShadowAlloyTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.shadowalloytool.ShadowAlloyTool;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;

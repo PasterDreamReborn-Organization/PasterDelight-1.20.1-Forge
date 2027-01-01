@@ -5,23 +5,25 @@ import com.garam.pasterdelight.tags.ModItemTags;
 import com.pasterdream.pasterdreammod.capability.san.SanHelper;
 import com.pasterdream.pasterdreammod.helper.drinkandfoodproperties.FoodValueTooltips;
 import com.pasterdream.pasterdreammod.init.ModEffects;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class TagsFoodHandler
 {
-    // 饱食度：两套系统同口径，使用 2 * 饥饿值 * 饱和度系数
+    // 饱食度 = 2 * 饥饿值 * 饱和度系数
     private static double computeSaturation(FoodProperties food)
     {
         return 2.0 * food.getNutrition() * food.getSaturationModifier();
@@ -38,32 +40,44 @@ public class TagsFoodHandler
         return food != null && computeSaturation(food) >= Config.MinEffectiveSaturationForSan;
     }
 
+    // 带 sweets 标签的轻食固定给予料理 I
+    private static final TagKey<Item> SWEETS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("farmersdelight", "sweets"));
+
     private static double computeSan(FoodProperties food)
     {
         double MaxSanRecover = Config.MaxEffectiveSaturationForSan/Config.SanPerSaturation;
         return Math.min(computeSaturation(food) / Config.SanPerSaturation,MaxSanRecover);
     }
 
-    // 带 give_cook_buff 标签的食物给予料理
+    // 带 give_cook_buff 标签的食物给予动态料理 buff，带 sweets 标签的轻食给予固定料理 buff
     private static boolean shouldGiveCookBuff(ItemStack stack)
     {
-        if (!stack.is(ModItemTags.GIVE_COOK_BUFF))
+        if (stack.getItem().getFoodProperties() == null)
         {
             return false;
         }
-        return stack.getItem().getFoodProperties() != null;
+        return stack.is(ModItemTags.GIVE_COOK_BUFF) || (Config.SweetsGiveCookBuff && stack.is(SWEETS));
     }
 
-    private static int computeCookSeconds(FoodProperties food)
+    private static int computeCookSeconds(ItemStack stack, FoodProperties food)
     {
+        if (stack.is(SWEETS))
+        {
+            return Config.SweetsCookSeconds;
+        }
         return Config.CookBaseSeconds + Config.CookSecondsPerStep * (int) (computeSaturation(food) / Config.CookSaturationPerStep);
     }
 
-    private static int computeCookAmplifier(FoodProperties food)
+    private static int computeCookAmplifier(ItemStack stack, FoodProperties food)
     {
+        if (stack.is(SWEETS))
+        {
+            return 0;
+        }
         return (int) (computeSaturation(food) / Config.CookSaturationPerLevel);
     }
 
+    // tooltip 模块
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event)
     {
@@ -74,7 +88,9 @@ public class TagsFoodHandler
             return;
         }
 
-        List<Component> extra = new ArrayList<>(2);
+        List<Component> tooltip = event.getToolTip();
+
+        int insertIndex = 1;
 
         if (shouldRecoverSanity(stack))
         {
@@ -82,34 +98,19 @@ public class TagsFoodHandler
             FoodValueTooltips.appendSanTooltip(tmp, computeSan(food));
             if (!tmp.isEmpty())
             {
-                extra.add(tmp.get(0));
+                tooltip.add(Math.min(insertIndex, tooltip.size()), tmp.get(0));
+                insertIndex++;
             }
         }
 
         if (shouldGiveCookBuff(stack))
         {
             List<Component> tmp = new ArrayList<>(1);
-            FoodValueTooltips.appendCookTooltip(tmp, computeCookSeconds(food) * 20, computeCookAmplifier(food));
+            FoodValueTooltips.appendCookTooltip(tmp, computeCookSeconds(stack, food) * 20, computeCookAmplifier(stack, food));
             if (!tmp.isEmpty())
             {
-                extra.add(tmp.get(0));
+                tooltip.add(Math.min(insertIndex, tooltip.size()), tmp.get(0));
             }
-        }
-
-        if (extra.isEmpty())
-        {
-            return;
-        }
-
-        List<Component> tooltip = event.getToolTip();
-        int itemIdIndex = findItemIdIndex(tooltip, stack);
-        if (itemIdIndex >= 0)
-        {
-            tooltip.addAll(itemIdIndex, extra);
-        }
-        else
-        {
-            tooltip.addAll(extra);
         }
     }
 
@@ -137,25 +138,7 @@ public class TagsFoodHandler
         }
         if (shouldGiveCookBuff(stack))
         {
-            player.addEffect(new MobEffectInstance(ModEffects.COOK.get(), computeCookSeconds(food) * 20, computeCookAmplifier(food)));
+            player.addEffect(new MobEffectInstance(ModEffects.COOK.get(), computeCookSeconds(stack, food) * 20, computeCookAmplifier(stack, food)));
         }
-    }
-
-    private static int findItemIdIndex(List<Component> tooltip, ItemStack stack)
-    {
-        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (id == null)
-        {
-            return -1;
-        }
-        String idString = id.toString();
-        for (int i = tooltip.size() - 1; i >= 0; i--)
-        {
-            if (idString.equals(tooltip.get(i).getString()))
-            {
-                return i;
-            }
-        }
-        return -1;
     }
 }
